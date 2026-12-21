@@ -314,10 +314,10 @@ on:
           set. Name matches the convention used in
           `copilot-review.yml`.
         required: false
-      sccache_gcs_key:
+      sccache_r2_key:
         description: |
-          base64 GCS service-account key (the `SCCACHE_GCS_KEY` fleet
-          secret) enabling the shared GCS-backed sccache compiler cache
+          base64 R2 credentials JSON (the `SCCACHE_R2_KEY` fleet
+          secret) enabling the shared R2-backed sccache compiler cache
           alongside the src-tauri Swatinem cache. Optional: when unset
           the build uses Swatinem caching only. Cross-org callers (phos)
           must pass it explicitly.
@@ -442,10 +442,10 @@ jobs:
           # reuse this debug cache.
           shared-key: tauri-core
 
-      - name: Enable sccache (GCS, shared across branches)
+      - name: Enable sccache (R2, shared across branches)
         uses: arthur-debert/release/.github/actions/setup-sccache@v3
         with:
-          gcs-key: ${{ secrets.sccache_gcs_key }}
+          r2-key: ${{ secrets.sccache_r2_key }}
 
       - name: Install cargo-nextest
         # Standard test runner used by bin/check-tests when nextest
@@ -693,10 +693,10 @@ jobs:
           # Same shared scope as the check job — reuse its warm cache.
           shared-key: tauri-core
 
-      - name: Enable sccache (GCS, shared across branches)
+      - name: Enable sccache (R2, shared across branches)
         uses: arthur-debert/release/.github/actions/setup-sccache@v3
         with:
-          gcs-key: ${{ secrets.sccache_gcs_key }}
+          r2-key: ${{ secrets.sccache_r2_key }}
 
       - name: Install dependencies
         run: ${{ steps.pm.outputs.install }}
