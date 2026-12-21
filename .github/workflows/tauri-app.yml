@@ -233,10 +233,10 @@ on:
       APPLE_TEAM_ID:
         description: 'Apple Developer Team ID. Required when notarize is true.'
         required: false
-      sccache_gcs_key:
+      sccache_r2_key:
         description: |
-          base64 GCS service-account key (the `SCCACHE_GCS_KEY` fleet
-          secret) enabling the shared GCS-backed sccache compiler cache
+          base64 R2 credentials JSON (the `SCCACHE_R2_KEY` fleet
+          secret) enabling the shared R2-backed sccache compiler cache
           alongside the src-tauri release Swatinem cache. Optional: when
           unset the build uses Swatinem caching only.
         required: false
@@ -483,10 +483,10 @@ jobs:
           shared-key: tauri-release
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Enable sccache (GCS, shared across branches)
+      - name: Enable sccache (R2, shared across branches)
         uses: arthur-debert/release/.github/actions/setup-sccache@v3
         with:
-          gcs-key: ${{ secrets.sccache_gcs_key }}
+          r2-key: ${{ secrets.sccache_r2_key }}
 
       - name: Install Linux Tauri deps
         if: matrix.t.platform == 'linux'

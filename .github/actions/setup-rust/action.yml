@@ -10,10 +10,10 @@ inputs:
     description: 'Extra Rust targets to install'
     required: false
     default: ''
-  sccache-gcs-key:
+  sccache-r2-key:
     description: >
-      base64 GCS service-account key (the `SCCACHE_GCS_KEY` secret). When set,
-      enables the shared GCS-backed sccache compiler cache alongside the
+      base64 R2 credentials JSON (the `SCCACHE_R2_KEY` secret). When set,
+      enables the shared R2-backed sccache compiler cache alongside the
       Swatinem cache. Empty → Swatinem only (fork PRs / non-onboarded repos).
     required: false
     default: ''
@@ -84,7 +84,7 @@ runs:
             fi ;;
         esac
 
-    - name: Enable sccache (GCS, shared across branches)
+    - name: Enable sccache (R2, shared across branches)
       uses: arthur-debert/release/.github/actions/setup-sccache@v3
       with:
-        gcs-key: ${{ inputs.sccache-gcs-key }}
+        r2-key: ${{ inputs.sccache-r2-key }}
